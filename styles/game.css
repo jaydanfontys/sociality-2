@@ -140,3 +140,378 @@
   }
 }
 
+
+/* V4.1 — Compact, text-first update built directly on Hover V4.
+   The photographic board artwork, coordinates, collected-card hover effects,
+   pawn, game logic and tokens above are intentionally preserved. */
+.sg-card-view,.sg-card-controls,.sg-cardmeta{display:none!important}
+.sg-situation{display:flex;flex-direction:column;min-height:0;padding:13px 15px 11px;background:linear-gradient(180deg,#302237,#261b2b)}
+.sg-situation-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sg-situation-label{font-size:10px;letter-spacing:1.2px;font-weight:900;color:#f5aed6}
+.sg-view-original{padding:7px 10px;background:#483044;border:1px solid #79506a;border-radius:8px;color:#ffe4f2;font-size:11px;font-weight:800;white-space:nowrap;transition:background .16s ease}
+.sg-view-original:hover{background:#69415f;color:white}
+.sg-situation h2{margin:0 0 9px;font-size:15px;line-height:1.25;color:#fff4fb;letter-spacing:.1px}
+.sg-story-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#ad7393 transparent;scrollbar-width:thin;padding-right:4px}
+.sg-story-scroll:focus-visible{outline:2px solid #f98cca;outline-offset:2px}
+.sg-story-pink{margin:0 0 9px;font-size:13px;line-height:1.53;color:#ffe0ef;border-left:3px solid #f64dae;padding-left:11px}
+.sg-story-black{margin:0 0 9px;font-size:12px;line-height:1.55;color:#dfcddd}
+.sg-story-conclusion{margin:8px 0 4px;font-size:12px;line-height:1.5;color:#ffbfdc;background:#603049;padding:8px 10px;border-radius:6px}
+.sg-situation .sg-catline{justify-content:flex-start;margin-top:8px;padding-top:8px;border-top:1px solid #51374d}
+.sg-situation .sg-cat{font-size:9px;padding:4px 6px}
+.sg-actions{padding:13px 15px}
+.sg-actions h2{font-size:15px}
+.sg-choicenote{margin:4px 0 8px;font-size:11px}
+.sg-choice{padding:10px 11px;margin-top:6px;font-size:12px}
+.sg-cardpanel{display:flex;flex-direction:column;min-width:0}
+.sg-cardheading{padding:9px 13px}
+.sg-jokers,.sg-trail{margin-top:8px;padding:10px 12px}
+.sg-jokers button{margin-top:7px;padding:8px}
+.sg-trail>div{margin-top:5px}
+.sg-footer{padding:12px 7px 0}
+
+@media(min-width:821px){
+ .sg-shell{max-width:1450px;min-height:0;padding:10px 16px 10px}
+ .sg-topbar{padding:3px 0 10px}
+ .sg-heart{font-size:43px}
+ .sg-heart span{font-size:11px;top:11px;left:6px}
+ .sg-brand b{font-size:25px}
+ .sg-brand small{font-size:7px;letter-spacing:.7px}
+ .sg-mini{padding:8px 10px}
+ .sg-storybar{padding:8px 13px}
+ .sg-storybar strong{font-size:14px}
+ .sg-layout{grid-template-columns:minmax(0,1.42fr) minmax(325px,.94fr);gap:13px}
+ .sg-tabletitle{padding:8px 9px 8px}
+ .sg-tablecloth{min-height:0;height:clamp(390px,calc(100dvh - 220px),640px);padding:10px 12px 18px}
+ .sg-boardframe{width:min(100%,calc(100dvh - 264px),590px)}
+ .sg-deskbottom{padding:8px 8px 2px;grid-template-columns:125px minmax(0,1fr);gap:11px}
+ .sg-deck{min-width:67px;min-height:76px;font-size:9px;border-width:2px}
+ .sg-deck strong{font-size:8px;margin-top:5px}
+ .sg-deck small{margin-top:9px;font-size:6px}
+ .sg-decklabel{font-size:9px}
+ .sg-bar{margin:5px 0 7px}
+ .sg-progresshead b{font-size:13px}
+ .sg-token{font-size:9px;padding:4px 6px}
+ .sg-aside{padding-top:8px}
+ .sg-cardpanel{max-height:calc(100dvh - 213px);min-height:0}
+ .sg-situation{flex:1 1 auto;min-height:0}
+ .sg-story-scroll{flex:1 1 auto;max-height:none}
+ .sg-actions{flex:0 0 auto;overflow-y:auto;max-height:39dvh}
+}
+@media (min-width:821px) and (max-height:750px){
+ .sg-shell{padding-top:5px;padding-bottom:5px}
+ .sg-topbar{padding-bottom:5px}
+ .sg-tabletitle{padding-top:5px;padding-bottom:5px}
+ .sg-situation{padding:10px 12px 8px}
+ .sg-story-pink{font-size:12px;line-height:1.45}
+ .sg-story-black{font-size:11px;line-height:1.45}
+ .sg-cardpanel{max-height:calc(100dvh - 181px)}
+ .sg-actions{padding:10px 12px;max-height:42dvh}
+ .sg-choice{padding:7px 9px}
+ .sg-jokers,.sg-trail{padding:7px 10px;margin-top:5px}
+}
+@media(max-width:820px){
+ .sg-shell{min-height:0;padding:10px}
+ .sg-layout{display:flex;flex-direction:column;gap:10px}
+ .sg-aside{order:1;padding:2px 0 0;width:100%}
+ .sg-tablebox{order:2;width:100%}
+ .sg-cardpanel{display:flex}
+ .sg-situation{padding:13px 15px}
+ .sg-story-scroll{max-height:280px}
+ .sg-actions{border-left:0;border-top:1px solid #5a3548}
+ .sg-tablecloth{min-height:0}
+ .sg-deskbottom{grid-template-columns:105px 1fr}
+}
+@media(max-width:520px){
+ .sg-situation-tools{align-items:flex-start}
+ .sg-situation-label{margin-top:9px}
+ .sg-view-original{font-size:10px;padding:8px}
+ .sg-situation h2{font-size:14px}
+ .sg-story-pink{font-size:12px}
+ .sg-story-black{font-size:12px}
+ .sg-story-scroll{max-height:230px}
+ .sg-deckstack{display:none}
+ .sg-deskbottom{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.sg-view-original{transition:none}}
+
+/* Viewport-fit refinement: fixed height only on desktop; scroll within the narrative panel. */
+@media (min-width:821px){
+ .sg-tablecloth{height:clamp(360px,calc(100dvh - 265px),600px)}
+ .sg-boardframe{width:min(100%,calc(100dvh - 318px),580px)}
+ .sg-aside{display:flex;flex-direction:column;height:calc(100dvh - 161px);gap:8px;min-height:0}
+ .sg-cardpanel{flex:1 1 auto;min-height:0;overflow:hidden;max-height:none}
+ .sg-situation{flex:1 1 auto;min-height:0}
+ .sg-actions{flex:0 0 auto;overflow-y:auto;max-height:42dvh}
+ .sg-jokers,.sg-trail{flex:0 0 auto;margin-top:0}
+}
+@media (min-width:821px) and (max-height:750px){
+ .sg-aside{height:calc(100dvh - 145px);gap:6px}
+ .sg-cardheading{padding:7px 12px}
+ .sg-situation{padding:8px 11px}
+ .sg-situation h2{margin-bottom:5px}
+ .sg-situation-tools{margin-bottom:5px}
+ .sg-story-pink{margin-bottom:6px}
+ .sg-actions{max-height:42dvh}
+ .sg-trail>div{line-height:1.2}
+}
+
+/* Avoid a tall empty story box on cards with short text. */
+@media (min-width:821px){
+ .sg-cardpanel{flex:0 1 auto;max-height:100%}
+ .sg-situation{flex:0 1 auto}
+ .sg-story-scroll{flex:0 1 auto;max-height:calc(100dvh - 350px)}
+ .sg-footer{padding-top:8px}
+ .sg-shell{padding-bottom:7px}
+}
+
+
+/* V4.2 – Narrower tabletop layout, genuine Sociality identity and smaller pawn.
+   All visual edits are made on top of V4.1; original board artwork remains unchanged. */
+.sg-brand{min-width:0;gap:0}
+.sg-official-logo{display:block;width:148px;height:79px;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 4px #0005)}
+.sg-pawn{width:33px;height:43px;z-index:3}
+.sg-pawnhead{width:30px;height:30px;font-size:18px;border-width:2px;box-shadow:0 3px 0 #870653}
+.sg-pawnshadow{width:22px;height:6px}
+@media (min-width:821px){
+  .sg-shell{max-width:1210px;min-height:0;padding:8px 16px 9px}
+  .sg-topbar{min-height:78px;padding:0 0 9px}
+  .sg-storybar{padding:9px 13px}
+  .sg-layout{grid-template-columns:minmax(0,1.26fr) minmax(330px,.86fr);gap:13px}
+  .sg-tablecloth{height:clamp(332px,calc(100dvh - 298px),535px)}
+  .sg-boardframe{width:min(100%,calc(100dvh - 324px),530px)}
+  .sg-aside{height:calc(100dvh - 186px)}
+  .sg-cardpanel{min-width:0}
+}
+@media (min-width:821px) and (max-height:750px){
+  .sg-shell{padding-top:4px;padding-bottom:5px}
+  .sg-topbar{min-height:68px;padding-bottom:4px}
+  .sg-official-logo{height:67px;width:129px}
+  .sg-tablecloth{height:clamp(310px,calc(100dvh - 264px),505px)}
+  .sg-boardframe{width:min(100%,calc(100dvh - 310px),510px)}
+  .sg-aside{height:calc(100dvh - 172px)}
+  .sg-footer{padding-top:4px}
+}
+@media (max-width:820px){
+  .sg-shell{max-width:700px}
+  .sg-topbar{align-items:center}
+  .sg-official-logo{width:132px;height:75px}
+  .sg-pawn{width:27px;height:36px}
+  .sg-pawnhead{height:25px;width:25px;font-size:15px}
+  .sg-pawnshadow{width:18px;height:5px}
+}
+@media (max-width:520px){
+  .sg-official-logo{width:106px;height:63px}
+  .sg-topbar{gap:4px}
+  .sg-proto{display:none}
+  .sg-topright{gap:5px}
+  .sg-mini{padding:7px 8px;font-size:11px}
+  .sg-pawn{width:23px;height:30px}
+  .sg-pawnhead{height:21px;width:21px;font-size:13px}
+  .sg-pawnshadow{width:15px;height:4px}
+}
+
+/* V4.3 – audio controls; preserves V4.2 game dimensions and artwork. */
+.sg-audio-toolbar{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sg-audio-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-width:0;padding:7px 9px}
+.sg-audio-button[aria-pressed="false"]{color:#d2afc5;opacity:.73}
+.sg-audio-icon{font-size:15px;line-height:1}
+.sg-audio-label{font-size:11px;line-height:1.1}
+@media (max-width:1060px){.sg-audio-label{display:none}.sg-audio-button{width:34px;padding:7px 0}}
+@media (max-width:520px){.sg-audio-toolbar{gap:4px}.sg-audio-button{width:30px;height:31px;padding:5px 0}.sg-audio-icon{font-size:15px}}
+
+
+/* V4.4 — laptop/readability fix.
+   At short viewport heights, do not trap the original story in a clipped
+   flexbox or a tiny nested scroll area. Let the DOCUMENT scroll naturally.
+   The original board, card artwork, and audio controls are not changed. */
+html{overflow-x:hidden}
+body{overflow-x:hidden;overflow-y:auto}
+@media (min-width:821px) and (max-height:900px){
+  .sg-shell{min-height:0;overflow:visible}
+  .sg-layout{align-items:start}
+  .sg-aside{display:block;height:auto;min-height:0;max-height:none;overflow:visible}
+  .sg-cardpanel{display:block;height:auto;min-height:0;max-height:none;overflow:visible;flex:none}
+  .sg-situation{display:block;height:auto;min-height:0;max-height:none;overflow:visible;flex:none}
+  .sg-story-scroll{display:block;height:auto;min-height:0;max-height:none;overflow:visible;overscroll-behavior:auto;scrollbar-width:auto;padding-right:0;flex:none}
+  .sg-actions{display:block;height:auto;min-height:0;max-height:none;overflow:visible;flex:none}
+  .sg-jokers,.sg-trail{margin-top:8px}
+}
+/* Tablet/phone users scroll the normal page; the story must not be hidden. */
+@media (max-width:820px){
+  .sg-shell,.sg-aside,.sg-cardpanel,.sg-situation{max-height:none;overflow:visible}
+  .sg-story-scroll{max-height:none;height:auto;overflow:visible;overscroll-behavior:auto;padding-right:0}
+  .sg-actions{max-height:none;overflow:visible}
+}
+/* Compact laptop header, without reducing legibility of the story text. */
+@media (min-width:821px) and (max-height:700px){
+  .sg-storybar{padding:7px 12px}
+  .sg-tabletitle{padding:5px 8px}
+  .sg-choicenote{margin-bottom:7px}
+}
+
+
+/* V4.5: full-screen welcome with original Sociality logo and tabletop artwork. */
+[hidden]{display:none!important}
+.sg-prelude{min-height:100dvh;background:radial-gradient(ellipse at 78% 25%,#612a4a 0%,transparent 42%),radial-gradient(ellipse at 5% 90%,#492039 0%,transparent 45%),#21141e;color:#fff;overflow:hidden}
+.sg-prelude-wrap{max-width:1190px;margin:auto;padding:21px 24px 14px;min-height:100dvh;display:flex;flex-direction:column}
+.sg-prelude-top,.sg-prelude-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#dfbad0;font-size:11px;letter-spacing:1.6px;font-weight:800}
+.sg-prelude-top{padding:10px 0 22px;border-bottom:1px solid #ffffff20}
+.sg-prelude-top b{color:#ff72c2;margin:0 6px}
+.sg-prelude-footer{margin-top:auto;border-top:1px solid #ffffff1a;padding-top:16px;padding-bottom:3px;color:#aa8f9e;letter-spacing:.25px;font-size:10px;font-weight:500}
+.sg-welcome{flex:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:6%;min-height:560px;padding:22px 0 35px}
+.sg-welcome-copy{position:relative;z-index:2;max-width:550px}
+.sg-welcome-eyebrow{display:flex;gap:9px;align-items:center;color:#ffb1d6;font-size:11px;font-weight:900;letter-spacing:1.3px}
+.sg-welcome-dot{width:7px;height:7px;border-radius:50%;background:#ff2aa5;box-shadow:0 0 12px #ff58bd}
+.sg-logo-stage{position:relative;width:min(100%,345px);margin:14px 0 12px;animation:sg-logo-bob 5s ease-in-out infinite;transform-origin:50% 70%}
+.sg-welcome-logo{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 21px #100613aa)}
+/* Wink over the right eye of the original logo; animation is CSS only. */
+.sg-wink{position:absolute;left:52.4%;top:24.6%;height:22%;width:17%;border-radius:49% 49% 48% 48%;background:#ed008a;transform:scaleY(0);opacity:0;transform-origin:center;animation:sg-mascot-wink 6.7s ease-in-out infinite;pointer-events:none}
+.sg-wink::after{content:'';position:absolute;left:12%;right:12%;top:49%;height:4px;border-radius:0 0 90% 90%;background:#fff;transform:rotate(-8deg);box-shadow:0 1px 0 #b9007a}
+@keyframes sg-mascot-wink{0%,62%,69%,100%{transform:scaleY(0);opacity:0}64%,66%,67%{transform:scaleY(1);opacity:1}}
+@keyframes sg-logo-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.sg-welcome h1,.sg-rules-left h1{font-size:clamp(35px,4vw,60px);letter-spacing:-2px;line-height:1.05;margin:17px 0 16px;font-weight:900}
+.sg-welcome h1 em,.sg-rules-left h1 em{font-style:normal;color:#ff52b9}
+.sg-welcome-description{max-width:460px;color:#e3cada;font-size:16px;line-height:1.7;margin-bottom:26px}
+.sg-welcome-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sg-primary-cta{background:linear-gradient(115deg,#f90094,#ba006c);border:1px solid #ff5fbd;box-shadow:0 10px 25px #0f041184,inset 0 1px 0 #fff6;color:white;font-size:15px;font-weight:900;letter-spacing:.15px;border-radius:13px;padding:16px 22px;display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:54px}
+.sg-primary-cta:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.sg-primary-cta span{font-size:21px;margin-left:12px;line-height:1}
+.sg-secondary-cta{color:#ffe8f3;background:#492d43;border:1px solid #855b75;border-radius:12px;padding:14px 18px;font-weight:800;min-height:52px}
+.sg-secondary-cta:hover{background:#68415b}
+.sg-welcome-reset{background:transparent;border:0;color:#d8b2c8;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.sg-welcome-sound{display:flex;flex-direction:column;gap:10px;margin-top:30px;color:#bda1b3;font-size:11px}
+.sg-welcome-sound-toggle{align-self:flex-start;border-radius:100px;border:1px solid #8a4d75;background:#3c2334;padding:10px 17px;color:#f8cce4;font-size:12px;font-weight:750}
+.sg-welcome-sound-toggle[aria-pressed="true"]{border-color:#f47ec0;background:#673453}
+.sg-welcome-art{position:relative;display:grid;place-items:center;min-height:500px;isolation:isolate}
+.sg-welcome-board-halo{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,#ff4ba826,transparent 68%);filter:blur(16px)}
+.sg-welcome-board{position:relative;z-index:1;display:block;width:min(100%,460px);aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 27px 24px #0a0311c7);transform:perspective(900px) rotateX(7deg) rotateZ(5deg);animation:sg-welcome-boardfloat 7s ease-in-out infinite}
+@keyframes sg-welcome-boardfloat{0%,100%{transform:perspective(900px) rotateX(7deg) rotateZ(5deg) translateY(3px)}50%{transform:perspective(900px) rotateX(7deg) rotateZ(3deg) translateY(-10px)}}
+.sg-welcome-spark{position:absolute;font-size:31px;color:#ffd2ea;text-shadow:0 0 14px #ff64be;animation:sg-spark 4s ease-in-out infinite}
+.sg-spark-one{top:12%;right:7%}.sg-spark-two{bottom:23%;left:0;animation-delay:2s}
+@keyframes sg-spark{0%,100%{opacity:.4;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
+.sg-welcome-float-label{position:absolute;z-index:2;bottom:2%;right:8%;color:#ffe3f1;font-size:11px;font-weight:800;letter-spacing:1px;padding:13px 15px;border:1px solid #a34a7c;border-radius:100px;background:#401d33de;box-shadow:0 12px 26px #160712b3}
+.sg-welcome-float-label span{color:#ff43ac;margin:0 8px}
+.sg-prelude-rules{flex:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center;padding:35px 0 45px}
+.sg-rules-left h1{font-size:clamp(31px,3.8vw,48px);margin:14px 0;letter-spacing:-1.6px}
+.sg-rules-left>p{color:#dfc4d6;font-size:14px;line-height:1.65;max-width:350px}
+.sg-rules-logo{width:148px;margin-top:18px;filter:drop-shadow(0 10px 17px #12060dcc)}
+.sg-rules-image{width:min(100%,320px);margin-top:24px;filter:drop-shadow(0 15px 20px #0007)}
+.sg-rules-image img{display:block;width:100%;border-radius:12px}
+.sg-rules-right{background:linear-gradient(145deg,#41253a,#2e202e);border:1px solid #7d4965;border-radius:22px;padding:23px 27px;box-shadow:0 22px 50px #100610a0}
+.sg-rules-count{color:#ff83c5;font-size:11px;font-weight:900;letter-spacing:2px}
+.sg-howto{list-style:none;padding:0;margin:13px 0 18px;counter-reset:rules}
+.sg-howto li{counter-increment:rules;display:grid;grid-template-columns:37px 1fr;column-gap:13px;padding:11px 0;border-bottom:1px solid #ffffff20}
+.sg-howto li::before{content:counter(rules);grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#ef008d;color:#fff;font-weight:900}
+.sg-howto li b{font-size:13px;color:#fff;line-height:1.25}
+.sg-howto li span{grid-column:2;color:#dec6d8;font-size:12px;line-height:1.45;margin-top:4px}
+.sg-rule-note{font-size:12px;line-height:1.45;background:#58314c;color:#ffe1ed;padding:12px 14px;border-radius:10px}
+.sg-rule-actions{display:flex;gap:10px;justify-content:space-between;margin-top:18px;align-items:center}
+.sg-rule-actions .sg-primary-cta{font-size:13px;padding:12px 16px;min-height:48px}
+.sg-rule-actions .sg-secondary-cta{font-size:13px;min-height:48px}
+@media(max-width:850px){
+ .sg-prelude-wrap{padding:15px 18px 12px}
+ .sg-welcome{gap:4%;min-height:460px}
+ .sg-welcome-description{font-size:14px}
+ .sg-welcome h1{font-size:37px}
+ .sg-welcome-art{min-height:360px}
+ .sg-welcome-board{width:95%}
+ .sg-prelude-rules{gap:3%}
+ .sg-rules-right{padding:18px}
+ .sg-rules-image{width:250px}
+}
+@media(max-width:680px){
+ .sg-prelude-top{padding-bottom:12px}
+ .sg-prelude-meta{display:none}
+ .sg-welcome{grid-template-columns:1fr;gap:8px;padding:22px 0 30px}
+ .sg-welcome-copy{max-width:100%}
+ .sg-logo-stage{width:240px;margin:12px 0}
+ .sg-welcome h1{margin-top:12px;font-size:36px}
+ .sg-welcome-description{font-size:14px;margin-bottom:19px}
+ .sg-welcome-art{min-height:240px}
+ .sg-welcome-board{width:min(85%,290px)}
+ .sg-welcome-float-label{right:7%;bottom:0}
+ .sg-welcome-sound{margin-top:18px}
+ .sg-prelude-rules{grid-template-columns:1fr;gap:16px;padding:20px 0 30px}
+ .sg-rules-logo{width:110px;margin-top:9px}
+ .sg-rules-left h1{font-size:30px;margin:8px 0}
+ .sg-rules-left>p{font-size:12px;margin:8px 0}
+ .sg-rules-image{display:none}
+ .sg-rules-right{padding:16px;border-radius:15px}
+ .sg-howto li{padding:9px 0}
+ .sg-rule-actions{flex-wrap:wrap}
+ .sg-prelude-footer{flex-wrap:wrap;gap:5px}
+}
+@media(max-height:700px) and (min-width:681px){
+ .sg-prelude-wrap{padding-top:10px}
+ .sg-prelude-top{padding-bottom:10px}
+ .sg-welcome{min-height:0;padding:13px 0 18px}
+ .sg-logo-stage{width:225px;margin:8px 0}
+ .sg-welcome h1{font-size:38px;margin:9px 0}
+ .sg-welcome-description{font-size:13px;line-height:1.45;margin-bottom:14px}
+ .sg-welcome-sound{margin-top:14px;gap:6px}
+ .sg-welcome-art{min-height:360px}
+ .sg-welcome-board{width:min(100%,350px)}
+ .sg-prelude-rules{padding:14px 0}
+ .sg-rules-image{display:none}
+ .sg-rules-logo{width:105px;margin-top:5px}
+ .sg-rules-left h1{font-size:34px}
+ .sg-rules-right{padding:13px 18px}
+ .sg-howto li{padding:7px 0}
+ .sg-rule-note{padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){.sg-wink,.sg-logo-stage,.sg-welcome-board,.sg-welcome-spark{animation:none!important}.sg-primary-cta:hover{transform:none}}
+
+/* V4.5 – Compact laptop game layout. Do not trap story or choices in an
+   inaccessible nested scroll area. Preserve legible 12px+ narrative text.
+   Only auxiliary route/deck can disappear on a very short screen. */
+@media(min-width:821px) and (max-height:840px){
+ .sg-shell{padding-top:3px;padding-bottom:4px}
+ .sg-topbar{min-height:55px;padding:0 0 3px}
+ .sg-official-logo{width:106px;height:52px}
+ .sg-proto{font-size:9px}
+ .sg-mini{padding:5px 8px;font-size:11px}
+ .sg-storybar{padding:6px 11px;min-height:34px}
+ .sg-storybar strong{font-size:13px}
+ .sg-tabletitle{padding:5px 7px;font-size:11px}
+ .sg-tablecloth{height:clamp(285px,calc(100dvh - 211px),570px);padding:4px 8px 9px}
+ .sg-boardframe{width:min(100%,calc(100dvh - 235px),505px)}
+ .sg-deskbottom{padding:5px 6px 0;grid-template-columns:76px minmax(0,1fr);gap:6px}
+ .sg-deck{min-height:58px;min-width:55px;font-size:7px;padding:7px}
+ .sg-deck strong{font-size:7px}.sg-deck small{font-size:5px;margin-top:5px}.sg-decklabel{font-size:8px}
+ .sg-progresshead strong{font-size:10px}
+ .sg-token{font-size:9px;padding:3px 5px}
+ .sg-aside{padding-top:2px}
+ .sg-cardheading{padding:6px 11px;font-size:12px}
+ .sg-situation{padding:8px 11px 4px}
+ .sg-situation-tools{margin-bottom:5px}
+ .sg-situation-label{font-size:9px}
+ .sg-view-original{padding:5px 8px;font-size:10px}
+ .sg-situation h2{font-size:13px;margin:0 0 5px}
+ .sg-story-pink{font-size:12px;line-height:1.42;margin-bottom:6px;padding-left:9px}
+ .sg-story-black{font-size:12px;line-height:1.43;margin-bottom:5px}
+ .sg-situation .sg-catline{margin-top:5px;padding-top:5px}
+ .sg-actions{padding:8px 11px}
+ .sg-actions h2{font-size:13px}
+ .sg-choicenote{font-size:10px;margin:2px 0 5px}
+ .sg-choice{font-size:11px;line-height:1.3;padding:7px 9px;margin-top:4px}
+ .sg-choice-code{font-size:10px}
+ .sg-jokers{padding:5px 9px;margin-top:5px}
+ .sg-jokers button{margin-top:3px;padding:5px}
+ .sg-trail{padding:5px 9px;margin-top:5px}
+ .sg-footer{font-size:9px;padding-top:4px}
+}
+@media(min-width:821px) and (max-height:700px){
+ .sg-topbar{min-height:49px}.sg-official-logo{height:47px;width:97px}
+ .sg-tablecloth{height:clamp(250px,calc(100dvh - 190px),430px)}
+ .sg-boardframe{width:min(100%,calc(100dvh - 215px),420px)}
+ .sg-deskbottom{grid-template-columns:1fr}.sg-deckstack{display:none}
+ .sg-trail{display:none}
+ .sg-storybar{padding:5px 10px}
+ .sg-situation{padding:7px 9px 3px}
+ .sg-actions{padding:6px 9px}
+ .sg-story-pink,.sg-story-black{font-size:11.7px;line-height:1.34}
+ .sg-choice{font-size:10.8px;padding:6px 8px;margin-top:3px}
+}
+/* On notebook heights, prioritize game controls over decorative credits.
+   Footer text remains in the full-size view and the welcome screen. */
+@media (min-width:821px) and (max-height:840px){.sg-footer{display:none}}

@@ -8,10 +8,37 @@
 <link rel="stylesheet" href="styles/game.css">
 </head>
 <body>
-<div class="sg-shell" id="sg-app">
+<div class="sg-prelude" id="sg-prelude" aria-label="Sociality welkomstscherm">
+  <div class="sg-prelude-wrap">
+    <header class="sg-prelude-top"><span>INNERGAMES <b>×</b> HAN</span><span class="sg-prelude-meta">EEN KIJK OP SOCIALE KWALITEIT</span></header>
+    <section class="sg-welcome" id="sg-welcome" aria-labelledby="sg-welcome-title">
+      <div class="sg-welcome-copy">
+        <p class="sg-welcome-eyebrow"><span class="sg-welcome-dot"></span> INTERACTIEVE BOARDGAME · HET SKATEPARK</p>
+        <div class="sg-logo-stage"><img class="sg-welcome-logo" src="assets/sociality-official-logo.png" alt="Sociality — Een kijk op sociale kwaliteit" draggable="false"><span class="sg-wink" aria-hidden="true"></span></div>
+        <h1 id="sg-welcome-title">Wat zou <em>jij</em> doen?</h1>
+        <p class="sg-welcome-description">Een skatepark. Verschillende belangen. Jullie keuzes maken het verschil. Speel samen, ontdek sociale kwaliteit en breng de buurt dichter bij elkaar.</p>
+        <div class="sg-welcome-cta"><button type="button" class="sg-primary-cta" id="sg-go-rules">▶ &nbsp; Start het spel <span aria-hidden="true">↗</span></button><button type="button" id="sg-welcome-new" class="sg-welcome-reset" hidden>↻ Begin opnieuw</button></div>
+        <div class="sg-welcome-sound"><button type="button" class="sg-welcome-sound-toggle" id="sg-welcome-music" aria-pressed="false">♫ &nbsp; Muziek beluisteren</button><span>Rustige achtergrondmuziek · geluid aan/uit in het spel</span></div>
+      </div>
+      <div class="sg-welcome-art" aria-hidden="true"><div class="sg-welcome-board-halo"></div><img src="assets/board.webp" class="sg-welcome-board" alt=""><div class="sg-welcome-spark sg-spark-one">✦</div><div class="sg-welcome-spark sg-spark-two">✧</div><div class="sg-welcome-float-label">8 begrippen <span>♥</span> 1 gezamenlijke missie</div></div>
+    </section>
+    <section class="sg-prelude-rules" id="sg-prelude-rules" hidden aria-labelledby="sg-rules-title">
+      <div class="sg-rules-left"><span class="sg-welcome-eyebrow">VOORDAT JE BEGINT · SPELREGELS</span><img src="assets/sociality-official-logo.png" alt="Sociality — Een kijk op sociale kwaliteit" class="sg-rules-logo"><h1 id="sg-rules-title">Samen beslissen.<br><em>Samen ontdekken.</em></h1><p>Bespreek iedere situatie en kies samen wat jullie zouden doen. Er is niet altijd één eenvoudig antwoord.</p><div class="sg-rules-image"><img src="assets/board.webp" alt="Sociality spelbord"></div></div>
+      <div class="sg-rules-right"><span class="sg-rules-count">ZO SPEEL JE</span><ol class="sg-howto">
+        <li><b>Lees de situatie.</b><span>Begin bij kaart 1: Het Skatepark. Lees het verhaal en bespreek wat er gebeurt.</span></li>
+        <li><b>Maak samen een keuze.</b><span>Kies bij voorkeur in overleg (consensus) een van de opties. De volgende kaart volgt vanzelf.</span></li>
+        <li><b>Verzamel 8 begrippen.</b><span>De vier dimensies — Meedoen, Erbij horen, Ertoe doen en Jezelf zijn — en de vier invalshoeken — Collectief, Individueel, Formeel en Informeel.</span></li>
+        <li><b>Bereik de finish.</b><span>Je wint als je kaart 6 bereikt <strong>én alle acht begrippen</strong> hebt verzameld.</span></li>
+        <li><b>Gebruik je jokers.</b><span>Jullie hebben twee jokers om een eerdere keuze opnieuw te proberen. Eerder verdiende begrippen blijven staan in deze digitale versie.</span></li>
+      </ol><div class="sg-rule-note">💡 Je hoeft niets te gooien en niemand speelt tegen elkaar. Klik tijdens het spel op <b>Bekijk originele kaart</b> om de gedrukte kaart te zien.</div><div class="sg-rule-actions"><button type="button" id="sg-rules-back" class="sg-secondary-cta">← Terug</button><button type="button" id="sg-enter-game" class="sg-primary-cta">Ik snap het · Spelen <span aria-hidden="true">→</span></button></div></div>
+    </section>
+    <footer class="sg-prelude-footer"><span>Een digitaal prototype voor InnerGames · originele spelmaterialen InnerGames &amp; HAN</span><span>Speel met elkaar · ontdek · leer</span></footer>
+  </div>
+</div>
+<div class="sg-shell" id="sg-app" hidden>
   <header class="sg-topbar">
-    <div class="sg-brand"><span class="sg-heart" aria-hidden="true">♥<span>◉ ◉</span></span><div><b>SOCIALITY</b><small>EEN KIJK OP SOCIALE KWALITEIT</small></div></div>
-    <div class="sg-topright"><span class="sg-proto">DIGITAL PLAYTEST · V4</span><button class="sg-mini" id="sg-rules" type="button">ⓘ <span>Spelregels</span></button><button class="sg-mini" id="sg-restart" type="button">↻ <span>Opnieuw</span></button></div>
+    <div class="sg-brand"><img class="sg-official-logo" src="assets/sociality-official-logo.png" alt="Sociality — Een kijk op sociale kwaliteit" draggable="false"></div>
+    <div class="sg-topright"><span class="sg-proto">DIGITAL PLAYTEST · V4.5</span><div class="sg-audio-toolbar" role="group" aria-label="Audio-instellingen"><button type="button" class="sg-mini sg-audio-button" id="sg-toggle-music" aria-pressed="true" title="Achtergrondmuziek uitzetten"><span class="sg-audio-icon" aria-hidden="true">♫</span><span class="sg-audio-label">Muziek aan</span></button><button type="button" class="sg-mini sg-audio-button" id="sg-toggle-sfx" aria-pressed="true" title="Geluidseffecten uitzetten"><span class="sg-audio-icon" aria-hidden="true">🔊</span><span class="sg-audio-label">Geluid aan</span></button></div><button class="sg-mini" id="sg-rules" type="button">ⓘ <span>Spelregels</span></button><button class="sg-mini" id="sg-restart" type="button">↻ <span>Opnieuw</span></button></div>
   </header>
   <div class="sg-storybar"><div><span class="sg-kicker">1ST STORY</span> <strong>HET SKATEPARK</strong> <span class="sg-secondary">— Speel samen, bepaal de uitkomst</span></div><div id="sg-round" class="sg-round">START</div></div>
   <div class="sg-layout">
@@ -28,18 +55,25 @@
     </section>
     <aside class="sg-aside">
       <div class="sg-cardpanel">
-        <div class="sg-cardheading"><span>HUIDIGE SPEELKAART</span><span class="sg-badge" id="sg-cardnumber">KAART 1</span></div>
-        <button class="sg-card-view" id="sg-card-view" type="button" title="Vergroot deze kaart" aria-label="Vergroot speelkaart"><img id="sg-card-img" alt="Huidige speelkaart"><span class="sg-expand">⤢ Vergroot kaart</span></button><div class="sg-card-controls"><button type="button" id="sg-flip-inline" class="sg-flip-inline">⤺ Kaart omdraaien</button></div>
-        <div class="sg-cardmeta"><strong id="sg-cardtitle">HET SKATEPARK: DE START</strong><div id="sg-cardcats" class="sg-catline"></div></div>
-        <div class="sg-actions"><h2 id="sg-choices-title">WAT DOE JE?</h2><p class="sg-choicenote" id="sg-choice-note">Lees eerst de kaart. Overleg en maak samen een keuze.</p><div id="sg-choices"></div><div id="sg-ending" class="sg-ending" hidden></div></div>
+        <div class="sg-cardheading"><span>HUIDIGE SITUATIE</span><span class="sg-badge" id="sg-cardnumber">KAART 1</span></div>
+        <section class="sg-situation" aria-label="Verhaal van de huidige speelkaart">
+          <div class="sg-situation-tools"><span class="sg-situation-label">HET VERHAAL</span><button type="button" id="sg-view-original" class="sg-view-original" aria-label="Bekijk de originele speelkaart">▣ Bekijk originele kaart</button></div>
+          <h2 id="sg-cardtitle">HET SKATEPARK: DE START</h2>
+          <div class="sg-story-scroll" id="sg-story-scroll" tabindex="0" aria-label="Lees de situatie">
+            <p class="sg-story-pink" id="sg-story-pink"></p>
+            <p class="sg-story-black" id="sg-story-black"></p>
+            <p class="sg-story-conclusion" id="sg-story-conclusion" hidden></p>
+          </div>
+          <div id="sg-cardcats" class="sg-catline"></div>
+        </section>
+        <div class="sg-actions"><h2 id="sg-choices-title">WAT DOE JE?</h2><p class="sg-choicenote" id="sg-choice-note">Lees de situatie, overleg en maak samen een keuze.</p><div id="sg-choices"></div><div id="sg-ending" class="sg-ending" hidden></div></div>
       </div>
       <div class="sg-jokers"><div><strong>🃏 JOKERKAARTEN</strong><span id="sg-joker-count">2 over</span></div><button id="sg-use-joker" type="button" disabled>Gebruik een joker ↶</button></div>
       <div class="sg-trail"><strong>GEKOZEN ROUTE</strong><div id="sg-history">1</div></div>
     </aside>
   </div>
-  <footer class="sg-footer"><span>Sociality · Prototype voor InnerGames · Originele spelmaterialen van InnerGames &amp; HAN</span><span>Deze testversie bewaart voortgang alleen in deze browser.</span></footer>
+  <footer class="sg-footer"><span>Sociality · Prototype voor InnerGames · Originele spelmaterialen van InnerGames &amp; HAN</span><span>Muziek en geluid starten na een klik. Beide zijn apart uit te zetten.</span></footer>
 </div>
 <div class="sg-overlay" id="sg-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="sg-modal-title"><div class="sg-dialog"><div class="sg-dialog-head"><h2 id="sg-modal-title"></h2><button id="sg-modal-close" type="button" class="sg-close" aria-label="Sluiten">✕</button></div><div id="sg-modal-body"></div></div></div>
-<!-- Assets extracted into assets/ for editing -->
 <script src="js/game.js" defer></script>
 </body></html>
